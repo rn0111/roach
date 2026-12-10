@@ -1,0 +1,171 @@
+:root {
+  color-scheme: dark;
+  --background: #0b0d12;
+  --surface: #14171e;
+  --muted: #a4abb9;
+  --text: #f1f4fa;
+  --cyan: #96f7ec;
+  --purple: #b8a2ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 10% 40%, #16363840, transparent 50%),
+              radial-gradient(ellipse at 90% 65%, #32235038, transparent 45%),
+              var(--background);
+  color: var(--text);
+  font-family: "Noto Sans TC", sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, .image-stage:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 5px;
+}
+.page { max-width: 1160px; margin: auto; padding: 0 36px; }
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 35px 0 30px;
+}
+.wordmark {
+  font-family: "Orbitron", sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: .16em;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+.header-note { color: var(--muted); font-size: .875rem; letter-spacing: .15em; }
+
+.product-card {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  overflow: hidden;
+  border: 1px solid #ffffff1b;
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 32px 80px #0005;
+}
+.product-visual {
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  background: #080c11;
+  border-right: 1px solid #ffffff0d;
+  animation: visual-arrival 900ms both;
+}
+.image-stage { overflow: hidden; }
+.product-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  /* 滑鼠移入、移出共用 transition，兩個方向都平滑。 */
+  transition: transform 700ms cubic-bezier(.2,.7,.25,1), filter 700ms ease;
+}
+@media (hover: hover) {
+  .image-stage:hover .product-image { transform: scale(1.07) rotate(-3deg); filter: brightness(1.08); }
+}
+.image-stage:focus-visible .product-image { transform: scale(1.07) rotate(-3deg); filter: brightness(1.08); }
+figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 24px 28px;
+  color: #b3bbc7;
+  font-size: .8125rem;
+  letter-spacing: .04em;
+}
+.image-hint { color: #8a94a3; }
+.product-copy { padding: 48px 40px 30px; }
+.category { margin: 0 0 18px; color: var(--muted); font-size: .875rem; letter-spacing: .12em; }
+h1 { font: 600 clamp(1.7rem, 3vw, 2.5rem)/1.25 "Orbitron", sans-serif; margin: 0 0 25px; letter-spacing: -.025em; }
+.model { color: var(--purple); }
+.headline { margin: 0; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.5; font-weight: 600; letter-spacing: .04em; }
+.glow-text {
+  color: var(--cyan);
+  /* 持續的發光動畫，使用百分比影格控制 text-shadow。 */
+  animation: neon-glow 3s ease-in-out infinite;
+}
+.description { margin: 24px 0; color: #b8c0ce; line-height: 1.95; font-size: .9375rem; }
+.features { list-style: none; padding: 0; margin: 0 0 26px; display: flex; gap: 10px; flex-wrap: wrap; }
+.features li { font-size: .875rem; border: 1px solid #ffffff24; border-radius: 6px; padding: 5px 11px; color: #ccd3df; }
+.purchase { border-top: 1px solid #ffffff1b; padding-top: 20px; }
+.price-label { color: var(--muted); font-size: .8125rem; margin: 0; }
+.price { font: 500 2rem/1.5 "Orbitron", sans-serif; margin: 5px 0 18px; }
+.price span { font-size: .9rem; color: #b8c0ce; }
+.save-button {
+  width: 100%;
+  border: 1px solid #cafff2;
+  border-radius: 10px;
+  background: var(--cyan);
+  color: #0d2524;
+  padding: 13px 18px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  transition: background-color 180ms, transform 180ms, box-shadow 180ms;
+}
+.save-button:hover { background: #c6fff8; box-shadow: 0 0 24px #88f2e326; }
+.save-button:active { transform: scale(.98); }
+.save-button[aria-pressed="true"] { background: #233c3a; color: #b4fff3; }
+.save-status { margin: 10px 0 0; color: var(--muted); font-size: .8125rem; text-align: center; min-height: 1.75em; }
+.animation-controls { display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 24px; }
+.animation-controls button { background: none; border: 0; color: #bac2d0; padding: 7px 3px; font-size: .875rem; }
+.animation-controls button:hover { color: var(--cyan); }
+.divider { width: 1px; height: 14px; background: #ffffff30; }
+footer { padding: 24px 0 28px; text-align: center; color: #858e9f; font-size: .8125rem; }
+
+/* 四個文字區塊依序開始，滿足至少三個動畫與 nth-child 延遲。 */
+.product-copy > .reveal { animation: text-arrival 750ms cubic-bezier(.16,1,.3,1) both; }
+.product-copy > .reveal:nth-child(1) { animation-delay: 200ms; }
+.product-copy > .reveal:nth-child(2) { animation-delay: 450ms; }
+.product-copy > .reveal:nth-child(3) { animation-delay: 700ms; }
+.product-copy > .reveal:nth-child(4) { animation-delay: 950ms; }
+
+@keyframes text-arrival {
+  0% { opacity: 0; transform: translateY(22px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes visual-arrival {
+  0% { opacity: 0; transform: scale(.97); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes neon-glow {
+  0%, 100% { text-shadow: 0 0 5px #96f7ec55, 0 0 14px #54c8c533; }
+  50% { text-shadow: 0 0 8px #bffff0aa, 0 0 24px #7be5dc99, 0 0 42px #a38dfd55; }
+}
+.glow-paused .glow-text { animation-play-state: paused; }
+.restarting .reveal, .restarting .product-visual { animation: none; }
+
+@media (max-width: 760px) {
+  .page { max-width: 600px; padding: 0 20px; }
+  .site-header { padding: 24px 0; }
+  .header-note { font-size: .8125rem; letter-spacing: .05em; }
+  .wordmark { font-size: .95rem; }
+  .product-card { grid-template-columns: 1fr; border-radius: 18px; }
+  .product-visual { border-right: 0; border-bottom: 1px solid #ffffff14; }
+  .image-stage { max-height: 430px; }
+  .product-image { max-height: 430px; }
+  figcaption { padding: 16px 22px; }
+  .product-copy { padding: 30px 25px 26px; }
+  h1 { font-size: clamp(1.65rem, 6.8vw, 2.4rem); }
+  .headline { font-size: 1.9rem; }
+  .desktop-break { display: none; }
+  .animation-controls { gap: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .image-stage:hover .product-image, .image-stage:focus-visible .product-image { transform: none; }
+  .glow-text { text-shadow: 0 0 12px #96f7ec66; }
+}
