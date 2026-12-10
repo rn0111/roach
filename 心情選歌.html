@@ -103,6 +103,38 @@
             </div>
           </section>
         </div>
+
+        <section class="bg-body rounded-3 border p-3 p-sm-4 mt-4" aria-labelledby="ratingsHeading">
+          <h2 id="ratingsHeading" class="h4 fw-bold">歌曲評分小程式</h2>
+          <p id="ratingsHelp" class="text-body-secondary">想想最近聽過的三首歌，各給 0～100 的整數分數，看看這組歌有多合你的胃口。</p>
+          <form id="ratingsForm" aria-describedby="ratingsHelp">
+            <div class="row g-3">
+              <div class="col-12 col-sm-4">
+                <label for="score1" class="form-label">第一首歌</label>
+                <input id="score1" class="form-control" type="number" min="0" max="100" step="1" required inputmode="numeric">
+              </div>
+              <div class="col-12 col-sm-4">
+                <label for="score2" class="form-label">第二首歌</label>
+                <input id="score2" class="form-control" type="number" min="0" max="100" step="1" required inputmode="numeric">
+              </div>
+              <div class="col-12 col-sm-4">
+                <label for="score3" class="form-label">第三首歌</label>
+                <input id="score3" class="form-control" type="number" min="0" max="100" step="1" required inputmode="numeric">
+              </div>
+              <div class="col-12 d-grid d-sm-block">
+                <button type="submit" class="btn btn-primary">分析評分</button>
+              </div>
+            </div>
+          </form>
+          <div aria-live="polite" aria-atomic="true">
+            <div id="ratingsResult" class="alert alert-primary mt-4 mb-0" hidden>
+              <h3 id="ratingsVerdict" class="h5 fw-bold"></h3>
+              <p id="ratingsNumbers" class="mb-2"></p>
+              <p id="ratingsMessage" class="mb-0"></p>
+            </div>
+          </div>
+          <p class="small text-body-secondary mt-3 mb-0">依四捨五入後的平均分評價：85～100 分「超愛歌單」、70～84 分「值得重播」、60～69 分「偶爾聽聽」、0～59 分「再找新歌」。</p>
+        </section>
       </div>
     </div>
   </main>
@@ -114,7 +146,7 @@
     const moodInput = document.getElementById('mood');
     const result = document.getElementById('result');
     const statusLine = document.getElementById('status');
-    const buttons = document.querySelectorAll('button[type="submit"]');
+    const buttons = document.querySelectorAll('#songForm button[type="submit"], button[form="songForm"]');
     const historyKey = 'mood-radio-played-v1';
     const reasons = {
       happy: '這首歌的旋律偏明亮，節奏也適合跟著輕輕搖擺。',
@@ -185,6 +217,60 @@
         moodInput.disabled = false;
         buttons.forEach(button => button.disabled = false);
       }
+    });
+  </script>
+
+  <script>
+    const ratingsForm = document.getElementById('ratingsForm');
+    const ratingsResult = document.getElementById('ratingsResult');
+
+    ratingsForm.addEventListener('input', () => {
+      ratingsResult.hidden = true;
+    });
+
+    ratingsForm.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!ratingsForm.reportValidity()) return;
+
+      // Array：把三首歌的評分存成一個陣列。
+      const scores = [
+        document.getElementById('score1').valueAsNumber,
+        document.getElementById('score2').valueAsNumber,
+        document.getElementById('score3').valueAsNumber
+      ];
+
+      // Math.max 找出最高分，Math.round 將平均分四捨五入為整數。
+      const highestScore = Math.max(...scores);
+      const totalScore = scores.reduce((sum, score) => sum + score, 0);
+      const averageScore = Math.round(totalScore / scores.length);
+      let verdict;
+      let message;
+
+      // 多層 if...else：先判斷是否達到 60 分，再細分更高的評價。
+      if (averageScore >= 60) {
+        if (averageScore >= 85) {
+          verdict = '超愛歌單';
+          message = '這三首歌很對你的胃口，可以加入常聽清單。';
+        } else {
+          if (averageScore >= 70) {
+            verdict = '值得重播';
+            message = '這組歌整體很不錯，挑喜歡的再聽一次。';
+          } else {
+            verdict = '偶爾聽聽';
+            message = '這組歌還算合拍，也可以試試其他曲風。';
+          }
+        }
+      } else {
+        verdict = '再找新歌';
+        message = '這組歌還沒打中你的喜好，用上方的心情選歌再探索看看。';
+      }
+
+      document.getElementById('ratingsVerdict').textContent = verdict;
+      document.getElementById('ratingsNumbers').textContent =
+        '你的評分：' + scores.join('、') + ' 分。最高分：' + highestScore +
+        ' 分，平均分（四捨五入）：' + averageScore + ' 分。';
+      document.getElementById('ratingsMessage').textContent = message;
+      ratingsResult.hidden = false;
     });
   </script>
 </body>
